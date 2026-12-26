@@ -30,7 +30,7 @@ priv fn create_driver_user(mut f: Front, d: u64, v: std.json.Value) -> str needs
         let proxy = j_at(v,"proxy")
         if j_str(proxy,"proxyType") == "pac" { let _ = wd_string(proxy,"proxyAutoconfigUrl")? }
         if !driver_proxy(mut page,proxy)? { fail wd_error("unsupported operation","Proxy configuration not supported") }
-        if !page.private_networks && (page.proxy != f.cfg.page.proxy || page.no_proxy != f.cfg.page.no_proxy) {
+        if !page.private_networks && !page.local_operator && (page.proxy != f.cfg.page.proxy || page.no_proxy != f.cfg.page.no_proxy) {
             fail wd_error("unsupported operation","Remote clients cannot override the configured proxy")
         }
     }

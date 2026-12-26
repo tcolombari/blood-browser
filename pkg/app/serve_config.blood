@@ -95,11 +95,12 @@ priv fn local_target(url: str) -> bool {
     numeric.is_some() || last.starts_with("0x")
 }
 
-priv fn policy(mut r: ApiRequest, private_networks: bool) fails { ApiError } {
+priv fn policy(mut r: ApiRequest, private_networks: bool, local_operator: bool = false) fails { ApiError } {
     r.job.allow_file = false
     r.job.allow_private = private_networks
+    r.job.local_operator = local_operator
     if scheme_of(r.job.url) == "file" { fail ApiError { status: 403, code: "blocked", message: "file: is not available over HTTP" } }
-    if !private_networks && (r.job.proxy != "" || local_target(r.job.url)) {
+    if !private_networks && ((r.job.proxy != "" && !local_operator) || local_target(r.job.url)) {
         fail ApiError { status: 403, code: "blocked", message: "private targets and proxies are disabled" }
     }
 }

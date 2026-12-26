@@ -116,6 +116,8 @@ pub struct Job {
     pub host_rules: str = ""
     pub insecure: bool = false
     pub allow_private: bool = true
+    /// Run by whoever owns this machine. Never accepted from clients.
+    pub local_operator: bool = false
     pub allow_file: bool = true
     pub http2: bool = true
     /// Request types not to load: "image", "font", "style", "script", "media".

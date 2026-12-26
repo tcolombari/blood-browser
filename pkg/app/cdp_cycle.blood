@@ -236,7 +236,7 @@ priv fn serve_assignment(q: Crew, out: std.sync.Sink<Vec<u8>>, mut line: Line, m
     if !(j_str(v, "op") is "open" | "install") { return 0 }
     let config = std.json.decode<CdpPageConfig>(j_at(v, "config").encode()) ?? return 0
     let job = Job { native_depth: NATIVE_DEPTH, user_agent: config.user_agent.clone(), accept_language: config.language.clone(), proxy: config.proxy.clone(), insecure: config.insecure || config.browser_insecure
-        allow_private: config.private_networks, allow_file: config.files }
+        allow_private: config.private_networks, local_operator: config.local_operator, allow_file: config.files }
     job.host_rules = config.host_rules.clone()
     if config.no_proxy != "" { job.no_proxy = config.no_proxy.replace(",", ";").split(";") }
     let settings = net_config(job) ?? return 0

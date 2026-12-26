@@ -231,7 +231,7 @@ priv fn route(mut s: Server, i: u64, h: ReqHead) needs { std.sys.Host, std.sys.P
     }
     try {
         let r = read_request(what, s.clients[i].body, h.query)?
-        policy(mut r, s.cfg.private_networks)?
+        policy(mut r, s.cfg.private_networks, s.cfg.token == "")?
         if r.session != "" { begin_session(mut s, i, mut r)? }
         r.job.timeout_ms = std.num.min(s.cfg.timeout_ms, r.job.timeout_ms)
         s.clients[i].json = r.json || list_has(h.accept, "application/json")

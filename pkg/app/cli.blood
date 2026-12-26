@@ -170,6 +170,7 @@ priv fn batch(what: What, m: cli.Matches) -> Batch needs { std.sys.Fs } fails { 
     }
     if has(m, "block") { set_field(mut r, "block", .Str(std.text.join(values(m, "block"), ",")), true)? }
     r.job.allow_private = has(m, "allow-private-networks")
+    r.job.local_operator = true
     r.job.links = !has(m, "no-links")
     r.job.images = !has(m, "no-images")
     r.job.scripts = !has(m, "no-javascript")

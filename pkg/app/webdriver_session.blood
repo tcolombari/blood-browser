@@ -158,7 +158,7 @@ priv fn driver_match(f: Front, caps: std.json.Value, move made: Driver) -> (Driv
         let trial = net.Config {}
         set_proxies(mut trial,d.config.proxy) ?? fail invalid_arg("Invalid proxy address")
     }
-    if !d.config.private_networks && (d.config.proxy != f.cfg.page.proxy || d.config.no_proxy != f.cfg.page.no_proxy) {
+    if !d.config.private_networks && !d.config.local_operator && (d.config.proxy != f.cfg.page.proxy || d.config.no_proxy != f.cfg.page.no_proxy) {
         fail wd_error("session not created","Remote clients cannot override the configured proxy")
     }
     (move d, proxy)

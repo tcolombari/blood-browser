@@ -150,6 +150,8 @@ priv struct CdpPageConfig {
     /// May clients read files of this machine, for uploads and `file:` pages, and write downloads?
     files: bool = true
     private_networks: bool = true
+    /// A server without a token: its clients are programs of this machine's owner.
+    local_operator: bool = false
     allow_origins: Vec<str> = []
 }
 

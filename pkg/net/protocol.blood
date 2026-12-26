@@ -322,6 +322,8 @@ pub struct Config {
     pub windows_roots: bool = false
     /// Allow loopback, private, link-local and other non-public addresses.
     pub allow_private: bool = true
+    /// Leave names to the HTTP proxy even when `allow_private` is off. Only for a proxy the operator chose.
+    pub proxy_dns: bool = false
     pub allow_file: bool = true
     pub http2: bool = true
     pub block: Vec<Dest> = []

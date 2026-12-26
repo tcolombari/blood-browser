@@ -90,5 +90,6 @@ priv fn cdp_config(args: [str], secret: str) -> CdpConfig fails { ApiError } {
     c.addons = !serve && automation && !extensions_disabled && local && c.token == "" && (c.pipe || c.port == 0)
     c.page.files = files
     c.page.private_networks = private_networks == .Some(true)
+    c.page.local_operator = c.token == ""
     c
 }

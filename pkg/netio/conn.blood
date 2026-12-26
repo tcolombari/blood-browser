@@ -129,7 +129,7 @@ pub fn Io.conn_open(mut io: Io, group: u32, host: str, port: u16, secure: bool, 
     } else { slot = io.conns.len_linear().to_u32() }
     let c = Conn {
         opening_ns: io.now, live: true, began_ns: io.now, gen, group, host: net.own(host), port, secure, via
-        stage: if via == .Socks || (via != .Direct && !io.config.allow_private) { .AskTarget } else { .AskHost }
+        stage: if via == .Socks || (via != .Direct && !io.config.allow_private && (!io.config.proxy_dns || host_ip(host) is .Some(_) || net.lower(host).ends_with("localhost") || net.lower(host).ends_with("localhost."))) { .AskTarget } else { .AskHost }
         dials: Vec.new_linear<Vec<std.os.Fd>>(), fd: Vec.new_linear<std.os.Fd>()
         outer: [], inner: []
         mid: std.bytes.Bytes.new(), rx: std.bytes.Bytes.new(), tx: std.bytes.Bytes.new()

@@ -62,3 +62,12 @@ test "non-loopback configuration requires auth and defaults to private networks 
         assert try { let _ = config(blank)?; false } catch { ApiError { .. } | std.sys.IoError { .. } => true }
     }
 }
+
+test "only the local operator may choose a proxy while private networks are blocked" {
+    let r = read_request(.Html, "", "url=example.com&proxy=http://proxy.example:8080")?
+    assert (try policy(mut r, false)).is_err()
+    policy(mut r, false, true)?
+    assert !r.job.allow_private && r.job.local_operator
+    r.job.url = "http://localhost"
+    assert (try policy(mut r, false, true)).is_err()
+}

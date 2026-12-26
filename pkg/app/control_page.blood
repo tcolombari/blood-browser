@@ -152,7 +152,7 @@ priv fn control_call(mut c: Cdp, mut p: web.Page, s: u32, request: std.json.Valu
     let first = c.driver.session == 0
     c.driver.session = s
     if first { send_headers(c,p) }
-    p.host.tools.local_identity = c.config.private_networks
+    p.host.tools.local_identity = c.config.private_networks || c.config.local_operator
     let id = j_at(request, "id").as_i64() ?? return
     let op = j_str(request, "op")
     let v = j_at(request, "params")
