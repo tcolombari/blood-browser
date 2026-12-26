@@ -86,9 +86,9 @@ priv fn cdp_config(args: [str], secret: str) -> CdpConfig fails { ApiError } {
     let local = c.host.starts_with("127.") || c.host == "::1"
     if c.token == "" && !local { fail bad("--host ${c.host} is reachable from other machines: set --token or BLOOD_BROWSER_TOKEN") }
     for b in octets(c.token) { if b < 33 || b > 126 { fail bad("the token must be printable ASCII without spaces") } }
-    // Whoever needs a token may be on another machine, and has no business in the files of this one.
+    // Local files and private networks are opt-in, with or without a token.
     c.addons = !serve && automation && !extensions_disabled && local && c.token == "" && (c.pipe || c.port == 0)
-    c.page.files = c.token == "" || files
-    c.page.private_networks = c.token == "" || private_networks == .Some(true)
+    c.page.files = files
+    c.page.private_networks = private_networks == .Some(true)
     c
 }

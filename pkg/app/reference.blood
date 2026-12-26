@@ -4,8 +4,8 @@ priv const DRIVER_HELP: str = """
 blood-browser serve --webdriver [OPTIONS]
 WebDriver HTTP and WebDriver BiDi server. Keep it private.
   --token=TOKEN  Require a bearer token; prefer BLOOD_BROWSER_TOKEN
-  --allow-local-files  Permit local file access even with a token
-  --allow-private-networks  Permit private destinations even with a token
+  --allow-local-files  Permit local file access (blocked by default)
+  --allow-private-networks  Permit private destinations (blocked by default)
   --port=N  Listen on port N (9222; 0 picks a port)
   --host=IP  Default 127.0.0.1; non-loopback requires a token
   --max-clients=N  Shared WebSocket limit (256); also caps WebDriver sessions
@@ -26,8 +26,8 @@ Browser control server, separate from the rendering API.
   --token=TEXT  Prefer BLOOD_BROWSER_TOKEN. Required off loopback.
   --max-clients=N  Shared WebSocket limit (256); also caps WebDriver sessions
   --process-per-page  Start a fresh process for every independent page; disable reuse
-  --allow-private-networks  Allow private destinations with a token
-  --allow-local-files  Allow file access with a token
+  --allow-private-networks  Allow private destinations (blocked by default)
+  --allow-local-files  Allow file access (blocked by default)
   --shared  Share a browser between clients instead of isolating connections
   --no-first-page  Do not open an initial page
   --remote-debugging-pipe  Use the launcher pipe instead of a listener

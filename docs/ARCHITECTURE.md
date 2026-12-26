@@ -232,7 +232,7 @@ A package may offer more. Changing one of these signatures needs every caller fi
 
 ## Service (`pkg/app`)
 
-- `serve` listens on `127.0.0.1` unless told otherwise. Any other address needs a token, and then private networks are blocked unless allowed.
+- `serve` listens on `127.0.0.1` unless told otherwise. Any other address needs a token. Private networks are blocked unless allowed.
 - Each request goes to a worker process over a pipe. The service enforces the time limit by killing, watches memory, replaces workers after a number of pages, and queues above the concurrency limit.
 - `GET /health`, `GET /metrics`, `POST /v1/screenshot`, `/v1/markdown`, `/v1/html`, `/v1/text`, `/v1/links`, `/v1/metadata`, `/v1/extract`, `/v1/evaluate`, `/v1/pdf`, and a DevTools endpoint.
 

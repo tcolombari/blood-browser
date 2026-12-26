@@ -56,7 +56,10 @@ fs.mkdirSync(path.join(dir, 's'));
 fs.writeFileSync(path.join(dir, 'page.html'), PAGE);
 fs.writeFileSync(path.join(dir, 's/style.css'), CSS);
 
-const run = (...args) => new Promise((resolve) => {
+// The test server is on this machine, which the browser blocks unless told otherwise.
+const LOCAL = '--allow-private-networks';
+const run = (...args) => exec(!args.includes(LOCAL) && args.some((a) => a.includes('//127.0.0.1')) ? [...args, LOCAL] : args);
+const exec = (args) => new Promise((resolve) => {
   const p = spawn(bin, args, { timeout: 20000 }), out = [], err = [];
   p.stdout.on('data', (d) => out.push(d)); p.stderr.on('data', (d) => err.push(d));
   p.on('close', (code, signal) => resolve({ code, signal, out: Buffer.concat(out), err: Buffer.concat(err).toString() }));
@@ -109,6 +112,8 @@ for (const [command, options, ok] of [
   try { good = r.code === 0 && ok(r.out.toString()); } catch {}
   check([command,...options].join(' '), good, r.err || r.out);
 }
+const blocked = await exec(['markdown', `${base}/dir/page.html`]);
+check('local network is blocked by default', blocked.code !== 0 && !blocked.out.toString().includes('Hello, smoke'), blocked.out);
 const missing = await run('markdown', `${base}/nowhere`), refused = await run('markdown', 'http://127.0.0.1:1/');
 check('a 404 page still renders', missing.code === 0 && /^no$/m.test(missing.out.toString()), missing.out + missing.err);
 check('a refused connection is an error', refused.code > 0 && refused.err.length > 0, refused.code);

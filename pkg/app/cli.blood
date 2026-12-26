@@ -82,6 +82,7 @@ priv fn page_spec() -> cli.Spec {
     option(mut s, "proxy", "", "HTTP(S) or SOCKS5 proxy URL")
     option(mut s, "no-proxy", "", "Comma-separated hosts to bypass proxy")
     flag(mut s, "insecure", "Skip TLS certificate verification")
+    flag(mut s, "allow-private-networks", "Allow localhost and private network destinations")
     flag(mut s, "no-javascript", "Disable page scripts")
     flag(mut s, "dark", "Prefer dark mode")
     option(mut s, "block", "", "image,font,style,script,media (repeatable)")
@@ -168,6 +169,7 @@ priv fn batch(what: What, m: cli.Matches) -> Batch needs { std.sys.Fs } fails { 
         cookies_from(mut r, std.text.from_utf8_slice(bytes) ?? fail bad("cookie file isn't UTF-8"))?
     }
     if has(m, "block") { set_field(mut r, "block", .Str(std.text.join(values(m, "block"), ",")), true)? }
+    r.job.allow_private = has(m, "allow-private-networks")
     r.job.links = !has(m, "no-links")
     r.job.images = !has(m, "no-images")
     r.job.scripts = !has(m, "no-javascript")
@@ -228,7 +230,7 @@ priv fn emit(b: Batch, n: u64, move o: Output) -> u8 needs { std.sys.Host, std.o
 /// Use the ordinary validations and job defaults, including for errors.
 priv fn parse_batch(what: What, args: Vec<str>) -> Batch needs { std.sys.Fs } fails { ApiError, cli.Usage, std.sys.IoError } {
     if args.len() == 2 && !args[1].starts_with("-") {
-        let job = Job { what, url: tidy_url(args[1])?, native_depth: NATIVE_DEPTH }
+        let job = Job { what, url: tidy_url(args[1])?, native_depth: NATIVE_DEPTH, allow_private: false }
         check_job(job)?
         let urls: Vec<str> = [job.url.clone()]
         return Batch { job: move job, urls, output: "-", synced: false, json: false, width: 4 }

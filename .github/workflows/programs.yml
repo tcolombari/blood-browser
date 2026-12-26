@@ -40,7 +40,7 @@ jobs:
       matrix:
         include:
           - system: linux-x64
-            runner: jog-max-8vcpu
+            runner: ubuntu-24.04
           - system: linux-arm64
             runner: ubuntu-24.04-arm
           - system: macos-arm64
@@ -159,7 +159,7 @@ jobs:
   windows-build:
     if: ${{ !inputs.skip_windows }}
     # This is the production cross-link route.  The native job below tests exactly this PE.
-    runs-on: jog-max-8vcpu
+    runs-on: ubuntu-24.04
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v7
